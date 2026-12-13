@@ -11,7 +11,7 @@ function gitalkId(slug) {
 }
 
 exports.createPages = async ({ graphql, actions }) => {
-  const { createPage } = actions
+  const { createPage, createRedirect } = actions
 
   const pageTemplate = path.resolve(`./src/templates/page.js`)
   const blogPost = path.resolve(`./src/templates/blog-post.js`)
@@ -151,6 +151,38 @@ exports.createPages = async ({ graphql, actions }) => {
     context: {
       dateFormat: dateFormat,
     },
+  })
+
+  // Redirect each old URL listed in a post's `redirect_from` frontmatter to
+  // its slug. gatsby-plugin-meta-redirect turns these into HTML redirect pages.
+  const redirects = await graphql(`
+    {
+      allMarkdownRemark(
+        filter: { frontmatter: { redirect_from: { ne: null } } }
+      ) {
+        nodes {
+          fields {
+            slug
+          }
+          frontmatter {
+            redirect_from
+          }
+        }
+      }
+    }
+  `)
+  if (redirects.errors) {
+    throw redirects.errors
+  }
+  redirects.data.allMarkdownRemark.nodes.forEach(node => {
+    node.frontmatter.redirect_from.forEach(fromPath => {
+      createRedirect({
+        fromPath,
+        toPath: node.fields.slug,
+        isPermanent: true,
+        redirectInBrowser: true,
+      })
+    })
   })
 }
 
