@@ -1,4 +1,21 @@
 @charset "UTF-8";
 
-@use "bootstrap/scss/bootstrap";
+// Sass >= 1.101.4 writes colors as `rgb(52.5%, ...)`. Escape `%` (first, so
+// the other escapes' own `%` are left alone) to keep Bootstrap's inline SVG
+// icons valid data URIs.
+@use "bootstrap/scss/bootstrap" with (
+  $escaped-characters: (
+    ("%", "%25"),
+    ("<", "%3c"),
+    (">", "%3e"),
+    ("#", "%23"),
+    ("(", "%28"),
+    (")", "%29"),
+  )
+);
 @use "base/generic";
+
+// Tables only come from Markdown posts; give them Bootstrap's table styles.
+table {
+  @extend .table, .table-hover;
+}

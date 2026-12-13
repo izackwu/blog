@@ -50,14 +50,6 @@ module.exports = {
           `gatsby-remark-prismjs`,
           `gatsby-remark-copy-linked-files`,
           `gatsby-remark-smartypants`,
-          {
-            resolve: `gatsby-remark-classes`,
-            options: {
-              classMap: {
-                table: "table table-hover",
-              },
-            },
-          },
         ],
       },
     },
@@ -151,7 +143,6 @@ module.exports = {
         display: "swap",
       },
     },
-    "gatsby-redirect-from",
     "gatsby-plugin-meta-redirect", // make sure this is always the last one
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
