@@ -1,6 +1,11 @@
 {
   "name": "blog",
   "compatibility_date": "2026-12-01",
+  // `wrangler deploy` runs the Gatsby build first, then uploads ./public.
+  // Leave the Workers Builds "build command" empty to avoid building twice.
+  "build": {
+    "command": "npm run build"
+  },
   // Static-assets-only Worker: serves the Gatsby build output, no Worker script.
   "assets": {
     "directory": "./public",
