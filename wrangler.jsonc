@@ -1,6 +1,10 @@
 {
   "name": "blog",
   "compatibility_date": "2026-12-01",
+  // Serve only on www.zackwu.com (custom domain), not *.workers.dev, to avoid
+  // a duplicate copy of the site. Keep per-version preview URLs for branches.
+  "workers_dev": false,
+  "preview_urls": true,
   // `wrangler deploy` runs the Gatsby build first, then uploads ./public.
   // Leave the Workers Builds "build command" empty to avoid building twice.
   "build": {
