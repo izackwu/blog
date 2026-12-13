@@ -1,0 +1,12 @@
+{
+  "name": "blog",
+  "compatibility_date": "2026-12-01",
+  // Static-assets-only Worker: serves the Gatsby build output, no Worker script.
+  "assets": {
+    "directory": "./public",
+    // Gatsby emits /foo/index.html; redirect /foo -> /foo/ and serve the index.
+    "html_handling": "auto-trailing-slash",
+    // Serve Gatsby's public/404.html with a 404 status for unknown paths.
+    "not_found_handling": "404-page"
+  }
+}
