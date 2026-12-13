@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "prettier": "^3.3.0",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "sharp": "^0.34.5",
