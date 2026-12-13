@@ -24,6 +24,9 @@
   "build": {
     "command": "npm run build"
   },
+  // Required by `wrangler preview` (the Workers Builds preview command), even
+  // when empty. Assets and build settings above are shared with previews.
+  "previews": {},
   // Static-assets-only Worker: serves the Gatsby build output, no Worker script.
   "assets": {
     "directory": "./public",
